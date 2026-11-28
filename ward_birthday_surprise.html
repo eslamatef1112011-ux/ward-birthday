@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff8fba">
+<title>A Special Day for WARD</title>
+<style>
+:root{--rose:#f477a8;--plum:#9b79d5;--ink:#51415f;--glass:#ffffffdc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif;background:linear-gradient(135deg,#ffe0ec,#f0e5ff 52%,#dff5ff);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}.page{display:none;min-height:100vh;padding:26px 16px;align-items:center;justify-content:center;position:relative}.page.active{display:flex;animation:in .65s ease}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{width:min(720px,100%);text-align:center;padding:clamp(23px,5vw,46px);background:var(--glass);border:1px solid #fff;border-radius:30px;box-shadow:0 20px 65px #9777b52b;backdrop-filter:blur(13px);position:relative;z-index:2}
+.eyebrow{font-size:.76rem;letter-spacing:3px;font-weight:800;color:#a47cc7}h1{font-size:clamp(2.8rem,11vw,5.4rem);line-height:1;margin:13px 0;color:#e96f9e}h2{font-size:clamp(1.55rem,6vw,2.5rem);color:#9873cc;margin:10px 0 14px}p{font-size:1.04rem;line-height:2;margin:10px auto;max-width:570px}.muted{color:#887991}.big{font-size:4rem;display:block;margin:12px}
+.btn{background:linear-gradient(110deg,#ff82b2,#a48bea);color:#fff;border-radius:50px;padding:13px 24px;margin:8px;font-weight:800;box-shadow:0 9px 24px #bd82c24a;transition:.2s}.btn:hover{transform:translateY(-3px)}.btn.light{background:#fff;color:#916fc4;box-shadow:none;border:1px solid #eddef6}
+.tag{display:inline-block;border-radius:30px;background:#fff0f7;color:#c45d91;padding:7px 13px;font-size:.85rem;margin:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}.tile{background:#fff;border:1px solid #f2e1f0;border-radius:20px;padding:17px 10px;color:#705b89;min-height:110px;box-shadow:0 8px 22px #9777b514;transition:.2s}.tile:hover{transform:translateY(-3px);background:#fff8fc}.tile b{display:block;font-size:1.8rem;margin-bottom:5px}
+.note{display:none;background:#fff4fa;border:1px solid #f6dbea;border-radius:18px;padding:17px;margin:14px 0;line-height:2}.note.show{display:block;animation:in .4s}
+.gift{font-size:5rem;display:inline-block;animation:bob 2s infinite;cursor:pointer}@keyframes bob{50%{transform:translateY(-11px) rotate(4deg)}}
+.meter{height:7px;background:#f1e5f3;border-radius:10px;max-width:250px;margin:15px auto;overflow:hidden}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff82b2,#a48bea);transition:.3s}
+.letter{background:linear-gradient(145deg,#fff9fd,#fff0f7);border:1px dashed #e8b9d3;border-radius:22px;padding:23px;margin:18px 0;text-align:right}.letter p{font-size:1.05rem}
+.heart{font-size:3rem;display:inline-block;animation:pulse 1.1s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}.floater{position:absolute;opacity:.55;animation:float 7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-24px) rotate(12deg)}}
+.confetti{position:fixed;top:-18px;width:9px;height:14px;z-index:9;pointer-events:none;animation:fall 3.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+footer{font-size:.8rem;color:#a28da9;margin-top:22px}
+@media(max-width:480px){.card{border-radius:24px}.grid{gap:9px}.tile{padding:14px 7px}}
+</style></head>
+<body>
+<div class="floaters" aria-hidden="true"><span class="floater" style="top:9%;left:8%;font-size:30px">✦</span><span class="floater" style="top:22%;right:7%;font-size:28px;animation-delay:1s">♡</span><span class="floater" style="bottom:14%;left:10%;font-size:34px;animation-delay:2s">✿</span><span class="floater" style="bottom:9%;right:9%;font-size:29px;animation-delay:3s">✧</span></div>
+
+<section class="page active" id="p1"><div class="card">
+<div class="eyebrow">A LITTLE WORLD MADE FOR YOU</div><span class="big">🎀✨🎈</span><h1>WARD</h1><h2>Happy Birthday!</h2>
+<p class="muted">في يوم زي ده، حبيت أعملك حاجة مختلفة… رحلة صغيرة فيها ضحكة، مفاجآت، وكلام حلو تستاهليه 💗</p>
+<span class="tag">November 29 · Your special day</span><br><button class="btn" onclick="go(2);party()">ابدئي المفاجأة ✨</button><footer>Made with warm wishes · ESLAM</footer></div></section>
+
+<section class="page" id="p2"><div class="card"><div class="eyebrow">TODAY IS ALL ABOUT YOU</div><span class="big">🎂🥳🎊</span><h2>كل سنة وإنتِ طيبة يا ورد!</h2>
+<p>أتمنى السنة الجديدة تكون أخفّ على قلبك، وأوسع لأحلامك، ومليانة لحظات حلوة تفضلي تفتكريها بابتسامة.</p><p class="muted">والنهارده ممنوع غير الضحك والاحتفال! 🌸</p><button class="btn" onclick="go(3)">افتحي أول صندوق 🎁</button></div></section>
+
+<section class="page" id="p3"><div class="card"><div class="eyebrow">FOUR LITTLE SURPRISES</div><h2>صناديق مخصوص ليكي 🎁</h2><p class="muted">اختاري كل صندوق… وكل واحد مخبّي كلمة حلوة.</p>
+<div class="grid"><button class="tile" onclick="reveal('a')"><b>🎁</b>صندوق البهجة</button><button class="tile" onclick="reveal('b')"><b>🌷</b>صندوق الأمنيات</button><button class="tile" onclick="reveal('c')"><b>💌</b>صندوق الكلام الحلو</button><button class="tile" onclick="reveal('d')"><b>✨</b>صندوق المفاجأة</button></div>
+<div id="a" class="note">🎉 أتمنى ضحكتك تفضل حاضرة، وتلاقي في كل يوم سبب صغير يفرّحك.</div><div id="b" class="note">🌈 أتمنى كل أمنية حلوة جواكي تلاقي طريقها للنور، واحدة ورا التانية.</div><div id="c" class="note">💗 في ناس وجودها بيضيف بهجة للمكان… وإنتِ من الناس اللي ليهم حضور لطيف ومميز.</div><div id="d" class="note">🦋 افتكري دايمًا إنك تستاهلي التقدير والاهتمام والكلام الجميل، مش في عيد ميلادك بس.</div>
+<div class="meter"><span id="bar"></span></div><button class="btn" onclick="go(4)">في لعبة مستنياكي 🦋</button></div></section>
+
+<section class="page" id="p4"><div class="card"><div class="eyebrow">A LITTLE GAME FOR YOU</div><span class="big">🌟</span><h2>اختاري نجمتك</h2><p class="muted">كل نجمة وراها أمنية حلوة للسنة الجديدة.</p>
+<div class="grid"><button class="tile" onclick="wish(0)"><b>⭐</b>نجمة الأمل</button><button class="tile" onclick="wish(1)"><b>🌙</b>نجمة الهدوء</button><button class="tile" onclick="wish(2)"><b>💫</b>نجمة النجاح</button><button class="tile" onclick="wish(3)"><b>🌸</b>نجمة السعادة</button></div><div id="wish" class="note"></div><button class="btn" onclick="go(5)">لسه فيه رسالة أخيرة 💌</button></div></section>
+
+<section class="page" id="p5"><div class="card"><div class="eyebrow">A SECRET ENVELOPE</div><span class="gift" onclick="openLetter()">💌</span><h2>اضغطي على الظرف</h2><p class="muted">جواه رسالة صغيرة… مكتوبة مخصوص ليكي.</p>
+<div id="letter" class="note letter"><p>يا ورد،</p><p>يمكن الهدية بسيطة، بس الفكرة إني حبيت يومك يكون مختلف وتوصلك ذكرى لطيفة تبتسمي كل ما تفتكريها.</p><p>أتمنى لك أيام مليانة راحة ونجاح وضحك من القلب، وتفضلي دايمًا شايفة الحلو في نفسك وفي الدنيا.</p><p>عيد ميلاد سعيد، وتحقّق لك السنة دي حاجات أجمل مما تتمني. 🌷</p><p style="text-align:left;color:#c35f92;font-weight:800">— ESLAM</p></div>
+<button class="btn" onclick="go(6);party()">المفاجأة الأخيرة 🎉</button></div></section>
+
+<section class="page" id="p6"><div class="card"><div class="eyebrow">ONE LAST WISH</div><span class="heart">💖</span><h1 style="font-size:clamp(2rem,8vw,3.5rem)">For WARD</h1><h2>يومك جميل… زي ما تتمني وأحلى</h2><p>خلي السنة الجديدة بداية لحكايات جميلة، وإنجازات تفرحك، وأشخاص يقدّروا وجودك بصدق.</p><p class="muted">كل سنة وإنتِ بخير وسعادة 🌸</p><span class="tag">With warm wishes · ESLAM</span><br><button class="btn" onclick="go(7);party()">استني يا ورد… لسه فيه حاجة أخيرة ❤️</button><footer>End of surprises, start of a beautiful year ♡</footer></div></section>
+
+<section class="page" id="p7"><div class="card"><div class="eyebrow">A LITTLE SECRET FROM ESLAM</div><span class="gift" onclick="openSecret()">💌</span><h2>المفاجأة الأخيرة</h2><p class="muted">اضغطي على الظرف… دي رسالة صغيرة مخصوص ليكي.</p><div id="secretLetter" class="note letter"><p>يا ورد،</p><p>مش كل الهدايا بتتغلف… في هدايا بتكون مجرد كلام حلو من شخص حب يخلّي يومك مميز.</p><p>أتمنى أكون قدرت أرسم ابتسامة على وشك النهارده، وإن أيامك الجاية تكون مليانة فرحة وراحة وحاجات حلوة شبهك.</p><p>خليكي دايمًا مبسوطة، وافتكري إنك تستاهلي كل خير. 🌷</p><p style="text-align:left;color:#c35f91;font-weight:800">— ESLAM ❤️</p></div><div class="heart">🌹</div><h2>WARD — You're Special</h2><button class="btn light" onclick="go(1)">عيشي المفاجآت من جديد ↺</button><footer>Made with care · November 29</footer></div></section>
+
+<script>
+let opened=new Set();
+function go(n){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function party(){for(let i=0;i<75;i++){let x=document.createElement('i');x.className='confetti';x.style.left=Math.random()*100+'vw';x.style.background=['#ff78ad','#a88cf0','#ffd36e','#82d9d0','#ff9b83'][i%5];x.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(x);setTimeout(()=>x.remove(),5000)}}
+function reveal(id){document.getElementById(id).classList.add('show');opened.add(id);document.getElementById('bar').style.width=(opened.size/4*100)+'%';}
+let wishes=['أتمنى تلاقي شجاعة تبدأي كل حاجة نفسك فيها، وتفرحي بكل خطوة. ✨','أتمنى قلبك يفضل مطمّن، وأيامك أهدى وألطف. 🌙','أتمنى نجاحات كتير تخلّيكي فخورة بنفسك. 🏆','أتمنى الضحكة تزورك كل يوم، حتى من غير مناسبة. 🌸'];
+function wish(i){let el=document.getElementById('wish');el.textContent=wishes[i];el.classList.add('show')}
+function openLetter(){document.getElementById('letter').classList.add('show');party()}
+function openSecret(){document.getElementById('secretLetter').classList.add('show');party()}
+</script></body></html>
